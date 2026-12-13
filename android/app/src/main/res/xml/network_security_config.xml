@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Prototype: allow plain ws:// to a laptop on the LAN / emulator. Cloud Run uses wss:// (TLS). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>
