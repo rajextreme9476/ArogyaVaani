@@ -1,0 +1,166 @@
+{
+  "_note": "Prototype knowledge base summarising public Indian MoHFW / NHM guidance for ASHA & ANM workers (ANC, HBNC, IMNCI). Thresholds here drive deterministic danger-sign screening. Have a clinician review before any field use.",
+  "rules": [
+    {
+      "id": "ANC-HTN-SEVERE",
+      "visit_types": ["anc"],
+      "label": "Severely raised blood pressure in pregnancy",
+      "risk": "high",
+      "check": {"any": [{"field": "systolic_bp", "op": ">=", "value": 160}, {"field": "diastolic_bp", "op": ">=", "value": 110}]},
+      "source": "MoHFW Guidelines for Antenatal Care & Skilled Attendance at Birth (ANMs/LHVs/SNs); PMSMA High-Risk Pregnancy criteria",
+      "guidance": "Refer to a facility with a Medical Officer the same day. Arrange transport (108/102). Do not give any medicine unless a doctor advises."
+    },
+    {
+      "id": "ANC-HTN",
+      "visit_types": ["anc"],
+      "label": "Raised blood pressure in pregnancy (BP 140/90 or above)",
+      "risk": "high",
+      "check": {"any": [{"field": "systolic_bp", "op": ">=", "value": 140}, {"field": "diastolic_bp", "op": ">=", "value": 90}]},
+      "source": "MoHFW Guidelines for Antenatal Care & Skilled Attendance at Birth; PMSMA High-Risk Pregnancy criteria",
+      "guidance": "Treat as a high-risk pregnancy. Refer to PHC/FRU for Medical Officer review today and record BP at every contact."
+    },
+    {
+      "id": "ANC-PE-SYMPTOMS",
+      "visit_types": ["anc"],
+      "label": "Warning symptoms of pre-eclampsia (headache, blurred vision, swelling of face/hands, upper abdominal pain)",
+      "risk": "high",
+      "check": {"symptoms_any": ["severe headache", "headache", "blurred vision", "swelling of face", "swelling of hands", "facial swelling", "upper abdominal pain", "epigastric pain"]},
+      "source": "MoHFW ANC Guidelines – danger signs during pregnancy",
+      "guidance": "Refer the same day to a facility with a Medical Officer; check BP and urine albumin if a kit is available."
+    },
+    {
+      "id": "ANC-CONVULSION",
+      "visit_types": ["anc", "postnatal"],
+      "label": "Convulsions / fits or loss of consciousness",
+      "risk": "emergency",
+      "check": {"symptoms_any": ["convulsion", "convulsions", "fits", "seizure", "unconscious", "loss of consciousness"]},
+      "source": "MoHFW ANC Guidelines – danger signs; Janani Suraksha / 108 emergency referral",
+      "guidance": "Emergency: call 108 now, keep the woman on her left side, do not leave her alone, connect to doctor immediately."
+    },
+    {
+      "id": "ANC-BLEEDING",
+      "visit_types": ["anc", "postnatal"],
+      "label": "Vaginal bleeding in pregnancy / heavy bleeding after delivery",
+      "risk": "emergency",
+      "check": {"symptoms_any": ["bleeding", "vaginal bleeding", "heavy bleeding", "spotting"]},
+      "source": "MoHFW ANC & PNC Guidelines – danger signs",
+      "guidance": "Emergency referral via 108 to FRU; keep her lying down; connect to doctor."
+    },
+    {
+      "id": "ANC-REDUCED-FM",
+      "visit_types": ["anc"],
+      "label": "Reduced or absent fetal movements",
+      "risk": "high",
+      "check": {"symptoms_any": ["reduced fetal movement", "no fetal movement", "baby not moving", "less baby movement"]},
+      "source": "MoHFW ANC Guidelines – danger signs",
+      "guidance": "Refer the same day for fetal heart check at PHC/FRU."
+    },
+    {
+      "id": "ANC-SEVERE-ANAEMIA",
+      "visit_types": ["anc", "postnatal", "general"],
+      "label": "Severe anaemia (Hb below 7 g/dL)",
+      "risk": "high",
+      "check": {"any": [{"field": "hemoglobin", "op": "<", "value": 7}]},
+      "source": "Anemia Mukt Bharat – Intensified National Iron Plus Initiative operational guidelines",
+      "guidance": "Refer to PHC/FRU for Medical Officer management of severe anaemia."
+    },
+    {
+      "id": "ANC-MOD-ANAEMIA",
+      "visit_types": ["anc", "postnatal", "general"],
+      "label": "Moderate anaemia (Hb 7–9.9 g/dL)",
+      "risk": "moderate",
+      "check": {"all": [{"field": "hemoglobin", "op": ">=", "value": 7}, {"field": "hemoglobin", "op": "<", "value": 10}]},
+      "source": "Anemia Mukt Bharat – operational guidelines",
+      "guidance": "Ensure ANM/MO review at next VHND or PHC visit within the week; counsel on iron-rich diet and IFA as already prescribed."
+    },
+    {
+      "id": "GEN-FEVER-HIGH",
+      "visit_types": ["anc", "postnatal", "general"],
+      "label": "High fever (38.5 °C or above)",
+      "risk": "moderate",
+      "check": {"any": [{"field": "temperature_c", "op": ">=", "value": 38.5}]},
+      "source": "MoHFW ASHA Module 6/7 – fever as a danger sign",
+      "guidance": "Arrange review by ANM/MO within 24 hours; refer same day if pregnant with other danger signs."
+    },
+    {
+      "id": "GEN-HYPOXIA",
+      "visit_types": ["anc", "postnatal", "general", "newborn", "child"],
+      "label": "Low oxygen saturation (SpO2 below 94%)",
+      "risk": "high",
+      "check": {"any": [{"field": "spo2", "op": "<", "value": 94}]},
+      "source": "MoHFW clinical guidance – SpO2 < 94% needs facility assessment",
+      "guidance": "Refer to facility the same day; emergency (108) if breathing difficulty is severe."
+    },
+    {
+      "id": "NB-FAST-BREATHING",
+      "visit_types": ["newborn"],
+      "label": "Fast breathing in a young infant (60 or more breaths per minute)",
+      "risk": "high",
+      "check": {"any": [{"field": "respiratory_rate", "op": ">=", "value": 60}]},
+      "source": "IMNCI / Home Based Newborn Care (HBNC) – ASHA danger signs in young infants",
+      "guidance": "Refer the baby urgently to PHC/SNCU; keep the baby warm and continue breastfeeding on the way."
+    },
+    {
+      "id": "CH-FAST-BREATHING",
+      "visit_types": ["child"],
+      "label": "Fast breathing in a child (age-specific: ≥50/min at 2–12 months, ≥40/min at 1–5 years)",
+      "risk": "high",
+      "check": {"child_fast_breathing": true},
+      "source": "IMNCI chart booklet – classification of cough or difficult breathing",
+      "guidance": "Refer the child to PHC the same day for Medical Officer assessment."
+    },
+    {
+      "id": "NB-DANGER-SIGNS",
+      "visit_types": ["newborn", "child"],
+      "label": "General danger signs in an infant/child (not feeding, lethargic, convulsions, chest indrawing, cold or hot to touch)",
+      "risk": "emergency",
+      "check": {"symptoms_any": ["not feeding", "unable to feed", "not breastfeeding", "lethargic", "unconscious", "convulsion", "convulsions", "fits", "chest indrawing", "cold to touch", "hypothermia", "vomiting everything"]},
+      "source": "IMNCI / HBNC – general danger signs",
+      "guidance": "Emergency referral to SNCU/FRU via 108; keep the baby warm (Kangaroo care); connect to doctor."
+    },
+    {
+      "id": "NB-FEVER",
+      "visit_types": ["newborn"],
+      "label": "Fever or low temperature in a young infant (≥37.5 °C or <35.5 °C)",
+      "risk": "high",
+      "check": {"any": [{"field": "temperature_c", "op": ">=", "value": 37.5}, {"field": "temperature_c", "op": "<", "value": 35.5}]},
+      "source": "HBNC – temperature danger signs",
+      "guidance": "Refer the baby to PHC/SNCU the same day."
+    },
+    {
+      "id": "NB-JAUNDICE",
+      "visit_types": ["newborn"],
+      "label": "Yellow palms/soles or jaundice in the first day",
+      "risk": "high",
+      "check": {"symptoms_any": ["yellow palms", "yellow soles", "jaundice", "yellow skin"]},
+      "source": "HBNC – danger signs",
+      "guidance": "Refer the baby to PHC/SNCU the same day."
+    }
+  ],
+  "documents": [
+    {
+      "id": "DOC-ANC-VISITS",
+      "title": "ANC contact schedule",
+      "text": "A pregnant woman should have at least four antenatal check-ups (with the first in the first trimester) plus PMSMA check-up on the 9th of every month in the 2nd/3rd trimester. Record BP, weight, Hb and urine albumin at each check-up.",
+      "source": "MoHFW ANC Guidelines; Pradhan Mantri Surakshit Matritva Abhiyan"
+    },
+    {
+      "id": "DOC-HBNC-VISITS",
+      "title": "Home-based newborn care visit schedule",
+      "text": "For institutional births ASHA visits on days 3, 7, 14, 21, 28 and 42; for home births an additional visit on day 1. At each visit check temperature, breathing, feeding, cord, skin and weight.",
+      "source": "MoHFW Home Based Newborn Care Operational Guidelines"
+    },
+    {
+      "id": "DOC-IMMUNISATION",
+      "title": "Infant immunisation (UIP) at a glance",
+      "text": "Birth: BCG, OPV-0, Hep B birth dose. 6, 10 and 14 weeks: OPV, Pentavalent, Rotavirus, PCV (6 and 14 weeks) and fIPV (6 and 14 weeks). 9–12 months: MR-1, JE-1 (endemic districts), PCV booster. 16–24 months: MR-2, DPT booster, OPV booster.",
+      "source": "MoHFW Universal Immunization Programme schedule"
+    },
+    {
+      "id": "DOC-SCOPE",
+      "title": "Scope of ASHA / agent advice",
+      "text": "ASHAs counsel, screen for danger signs, refer and follow up. They do not diagnose or prescribe. Any danger sign must be referred to an ANM or Medical Officer.",
+      "source": "MoHFW ASHA Induction Module"
+    }
+  ]
+}
