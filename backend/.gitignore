@@ -1,0 +1,7 @@
+.env
+data/
+__pycache__/
+.venv/
+*.wav
+.pytest_cache/
+.idea/
